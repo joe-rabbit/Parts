@@ -1,0 +1,343 @@
+{
+ "px_per_mm": 7.0,
+ "images": [
+  {
+   "file": "plate_01.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0001",
+   "center": [
+    320.0,
+    240.0
+   ],
+   "angle_ccw": 0.0,
+   "master": true
+  },
+  {
+   "file": "plate_02.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0002",
+   "center": [
+    347.2,
+    239.8
+   ],
+   "angle_ccw": 2.81,
+   "master": false
+  },
+  {
+   "file": "plate_03.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0003",
+   "center": [
+    322.7,
+    235.9
+   ],
+   "angle_ccw": 3.21,
+   "master": false
+  },
+  {
+   "file": "plate_04_missing_hole.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "missing_hole",
+   "serial": "MP60-261126-0004",
+   "center": [
+    322.0,
+    230.4
+   ],
+   "angle_ccw": 1.87,
+   "master": false
+  },
+  {
+   "file": "plate_05.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0005",
+   "center": [
+    323.6,
+    251.0
+   ],
+   "angle_ccw": -0.64,
+   "master": false
+  },
+  {
+   "file": "plate_06_oversize_bore.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "oversize_bore",
+   "serial": "MP60-261126-0006",
+   "center": [
+    314.7,
+    222.5
+   ],
+   "angle_ccw": 1.54,
+   "master": false
+  },
+  {
+   "file": "plate_07.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0007",
+   "center": [
+    298.8,
+    236.8
+   ],
+   "angle_ccw": -7.92,
+   "master": false
+  },
+  {
+   "file": "plate_08_scratch.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "scratch",
+   "serial": "MP60-261126-0008",
+   "center": [
+    339.3,
+    247.3
+   ],
+   "angle_ccw": -7.8,
+   "master": false
+  },
+  {
+   "file": "plate_09.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0009",
+   "center": [
+    309.1,
+    238.1
+   ],
+   "angle_ccw": -7.33,
+   "master": false
+  },
+  {
+   "file": "plate_10_smeared_code.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "smeared_code",
+   "serial": "MP60-261126-0010",
+   "center": [
+    320.0,
+    247.5
+   ],
+   "angle_ccw": -2.08,
+   "master": false
+  },
+  {
+   "file": "plate_11.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0011",
+   "center": [
+    303.7,
+    260.0
+   ],
+   "angle_ccw": 2.31,
+   "master": false
+  },
+  {
+   "file": "plate_12_short.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "short",
+   "serial": "MP60-261126-0012",
+   "center": [
+    306.4,
+    228.1
+   ],
+   "angle_ccw": 4.14,
+   "master": false
+  },
+  {
+   "file": "plate_13.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0013",
+   "center": [
+    337.5,
+    227.0
+   ],
+   "angle_ccw": 7.54,
+   "master": false
+  },
+  {
+   "file": "plate_14_dent.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "dent",
+   "serial": "MP60-261126-0014",
+   "center": [
+    342.3,
+    255.0
+   ],
+   "angle_ccw": -6.36,
+   "master": false
+  },
+  {
+   "file": "plate_15.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0015",
+   "center": [
+    327.2,
+    255.9
+   ],
+   "angle_ccw": 2.58,
+   "master": false
+  },
+  {
+   "file": "plate_16_undersize_bore.png",
+   "part": "MP-60",
+   "truth": "NG",
+   "defect": "undersize_bore",
+   "serial": "MP60-261126-0016",
+   "center": [
+    293.3,
+    244.5
+   ],
+   "angle_ccw": -6.79,
+   "master": false
+  },
+  {
+   "file": "plate_17.png",
+   "part": "MP-60",
+   "truth": "OK",
+   "defect": "",
+   "serial": "MP60-261126-0017",
+   "center": [
+    335.5,
+    250.3
+   ],
+   "angle_ccw": 5.8,
+   "master": false
+  },
+  {
+   "file": "gear_01.png",
+   "part": "SG-24",
+   "truth": "OK",
+   "defect": "",
+   "serial": "",
+   "center": [
+    320.0,
+    240.0
+   ],
+   "angle_ccw": 0.0,
+   "master": true
+  },
+  {
+   "file": "gear_02.png",
+   "part": "SG-24",
+   "truth": "OK",
+   "defect": "",
+   "serial": "",
+   "center": [
+    306.8,
+    245.9
+   ],
+   "angle_ccw": 3.44,
+   "master": false
+  },
+  {
+   "file": "gear_03_missing_tooth.png",
+   "part": "SG-24",
+   "truth": "NG",
+   "defect": "missing_tooth",
+   "serial": "",
+   "center": [
+    359.0,
+    260.5
+   ],
+   "angle_ccw": 133.04,
+   "master": false
+  },
+  {
+   "file": "gear_04.png",
+   "part": "SG-24",
+   "truth": "OK",
+   "defect": "",
+   "serial": "",
+   "center": [
+    286.9,
+    255.3
+   ],
+   "angle_ccw": 221.26,
+   "master": false
+  },
+  {
+   "file": "gear_05_broken_tooth.png",
+   "part": "SG-24",
+   "truth": "NG",
+   "defect": "broken_tooth",
+   "serial": "",
+   "center": [
+    315.1,
+    255.4
+   ],
+   "angle_ccw": 61.3,
+   "master": false
+  },
+  {
+   "file": "gear_06.png",
+   "part": "SG-24",
+   "truth": "OK",
+   "defect": "",
+   "serial": "",
+   "center": [
+    354.2,
+    247.1
+   ],
+   "angle_ccw": 50.51,
+   "master": false
+  },
+  {
+   "file": "gear_07_crack.png",
+   "part": "SG-24",
+   "truth": "NG",
+   "defect": "crack",
+   "serial": "",
+   "center": [
+    358.9,
+    254.2
+   ],
+   "angle_ccw": 241.06,
+   "master": false
+  },
+  {
+   "file": "gear_08.png",
+   "part": "SG-24",
+   "truth": "OK",
+   "defect": "",
+   "serial": "",
+   "center": [
+    317.2,
+    256.3
+   ],
+   "angle_ccw": 72.12,
+   "master": false
+  },
+  {
+   "file": "gear_09_missing_hole.png",
+   "part": "SG-24",
+   "truth": "NG",
+   "defect": "missing_hole",
+   "serial": "",
+   "center": [
+    282.3,
+    257.9
+   ],
+   "angle_ccw": 181.24,
+   "master": false
+  }
+ ]
+}

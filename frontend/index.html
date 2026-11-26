@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiSense Part Inspector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◎</span><div><b>OptiSense</b> Part Inspector<small>Vision sensor setup &amp; monitor</small></div></div>
+  <label class="prog">Program
+    <select id="progSel"></select>
+  </label>
+  <div class="lamps" id="lamps">
+    <span class="lamp" id="lReady">READY</span>
+    <span class="lamp" id="lBusy">BUSY</span>
+    <span class="sep"></span>
+    <span class="lamp" data-out="OUT1">OUT1</span>
+    <span class="lamp" data-out="OUT2">OUT2</span>
+    <span class="lamp" data-out="OUT3">OUT3</span>
+    <span class="lamp" data-out="OUT4">OUT4</span>
+  </div>
+  <div class="actions">
+    <button class="btn" id="trigBtn" title="Capture and inspect one part (T)">⦿ Trigger</button>
+    <button class="btn primary" id="runBtn" title="Run the line (R)">▶ Run line</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Program tree -->
+  <nav class="side">
+    <div class="side-sec">
+      <div class="side-h">Setup</div>
+      <button class="item" data-sel="capture"><i>◐</i><span>Image capture<small id="sumCapture"></small></span></button>
+      <button class="item" data-sel="calib"><i>↔</i><span>Calibration<small id="sumCalib"></small></span></button>
+      <button class="item" data-sel="position"><i>✛</i><span>Position adjustment<small id="sumPos"></small></span></button>
+      <button class="item" data-sel="library"><i>▤</i><span>Part library<small id="sumLib"></small></span></button>
+    </div>
+    <div class="side-sec grow">
+      <div class="side-h">Inspection tools <span class="muted" id="toolCount"></span></div>
+      <div id="toolList"></div>
+      <div class="add-tool">
+        <select id="addType"></select>
+        <button class="btn small" id="addBtn">+ Add</button>
+      </div>
+    </div>
+    <div class="side-sec">
+      <div class="side-h">Output</div>
+      <button class="item" data-sel="outputs"><i>⇥</i><span>I/O assignment<small>OUT1–OUT4</small></span></button>
+      <button class="item" data-sel="program"><i>⚙</i><span>Program file<small>Save, load, reset</small></span></button>
+    </div>
+  </nav>
+
+  <!-- Image + results -->
+  <main class="center">
+    <div class="toolbar">
+      <div class="seg" id="ovSeg">
+        <button data-ov="all" class="on">All tools</button><button data-ov="sel">Selected</button><button data-ov="none">Image only</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="binChk"> Binary</label>
+      <span class="hint" id="hint">Drag on the image to set the selected tool's area. Drag inside the area to move it, or drag its corner to resize.</span>
+      <span class="meta" id="meta"></span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="view" width="640" height="480"></canvas>
+      <div class="stage-msg" id="stageMsg" hidden></div>
+      <div class="badge" id="badge" hidden></div>
+      <div class="truth" id="truth" hidden></div>
+    </div>
+    <div class="results">
+      <table>
+        <thead><tr><th>#</th><th>Tool</th><th>Measured</th><th>Detail</th><th>ms</th><th>Result</th></tr></thead>
+        <tbody id="resBody"></tbody>
+      </table>
+    </div>
+    <div class="feed">
+      <div class="feed-h">
+        <span>Camera feed</span>
+        <div class="seg small" id="feedSeg">
+          <button data-g="plate">Plate line</button><button data-g="gear">Gear line</button><button data-g="photos">Photos</button><button data-g="all">All</button>
+        </div>
+        <label class="btn small file">+ Add images<input type="file" id="fileIn" accept="image/*" multiple hidden></label>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+  </main>
+
+  <!-- Judgment, settings, statistics -->
+  <aside class="right">
+    <section class="card judge">
+      <div class="big" id="bigJudge">—</div>
+      <div class="jinfo">
+        <div class="kv"><span>Part</span><b id="jPart">—</b></div>
+        <div class="kv"><span>Serial</span><b id="jSerial">—</b></div>
+        <div class="kv"><span>Pose</span><b id="jPose">—</b></div>
+        <div class="kv"><span>Cycle time</span><b id="jTime">—</b></div>
+      </div>
+    </section>
+    <section class="card" id="settings"></section>
+    <section class="card">
+      <div class="card-h">Statistics <button class="btn tiny ghost" id="statReset">Reset</button></div>
+      <div class="stats">
+        <div><small>Inspected</small><b id="sAll">0</b></div>
+        <div><small>OK</small><b class="okc" id="sOk">0</b></div>
+        <div><small>NG</small><b class="ngc" id="sNg">0</b></div>
+        <div><small>Yield</small><b id="sYield">—</b></div>
+      </div>
+      <div class="ngbars" id="ngBars"></div>
+      <div class="kv"><span>Agreement with ground truth</span><b id="sTruth">—</b></div>
+    </section>
+    <section class="card">
+      <div class="card-h">Trend <span class="muted" id="trendName"></span></div>
+      <canvas id="trend" width="320" height="110"></canvas>
+    </section>
+    <section class="card">
+      <div class="card-h">NG image history</div>
+      <div class="nghist" id="ngHist"><div class="empty">No NG parts yet</div></div>
+    </section>
+    <section class="card">
+      <div class="card-h">Log</div>
+      <ol class="log" id="log"></ol>
+    </section>
+  </aside>
+</div>
+
+<script src="vendor/jsQR.js"></script>
+<script src="vision.js"></script>
+<script src="presets.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
