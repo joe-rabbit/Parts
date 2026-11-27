@@ -1,5 +1,7 @@
 @echo off
-rem Serves the keys folder so the UI can read pixels from ../sample-images
+rem OptiSense Part Inspector: starts the inspection server and opens the UI.
 cd /d "%~dp0"
-start "" http://localhost:8080/frontend/
-python -m http.server 8080
+python -c "import fastapi, uvicorn, cv2, multipart" 2>nul || python -m pip install -r backend\requirements.txt
+start "" http://localhost:8080/
+python -m backend --port 8080
+pause

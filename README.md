@@ -1,50 +1,69 @@
 # OptiSense Part Inspector
 
-A browser-based vision-sensor station for machine parts: inspection programs, multiple
-measurement tools per part, position tracking, OK/NG judgment, I/O outputs, statistics and trends.
+Vision inspection station for machine parts. A Python backend does all the image analysis on the
+CPU with OpenCV. The browser UI is used to set up programs, draw inspection areas and monitor the line.
 
 ```
-keys/
-├── frontend/              the UI (open via a local server, see below)
-│   ├── index.html, style.css, app.js
-│   ├── vision.js          image-analysis engine (pure JS, also runs in Node)
-│   ├── presets.js         built-in inspection programs
-│   ├── images.js          camera-feed image list
-│   └── vendor/jsQR.js     QR decoder
-├── sample-images/
-│   ├── production/        26 synthetic line images (plate + gear) with known OK/NG + manifest.json
-│   └── photos/            15 real hardware photos from Wikimedia Commons (+ CREDITS.md)
-├── tools/generate_parts.py  regenerates production/ (python + opencv)
-└── start.bat              starts the local server and opens the UI
+ Browser UI (frontend/)                         Inspection server (backend/)
+ ─────────────────────                         ─────────────────────────────
+ program tree · tool settings     HTTP/JSON     server.py    FastAPI REST API, serves the UI
+ image + overlays · ROI drawing  ───────────►   cpu_render.py  OpenCV engine: capture → pose →
+ results table · stats · trend   ◄───────────                  tools → judgment → rendering
+ run line · I/O lamps                           storage.py   programs (JSON), part library,
+                                                             results (SQLite), NG image archive
+                                                camera.py    USB / industrial camera via OpenCV
 ```
 
 ## Run
-Double-click `start.bat`, or run `python -m http.server 8080` in this folder and open
-http://localhost:8080/frontend/. The page needs a server because browsers block pixel access to
-images opened from disk.
+```
+start.bat                      (installs requirements if needed, then opens http://localhost:8080)
+python -m backend              (same server, manual)
+python -m backend --host 0.0.0.0 --port 8080   (reachable from other PCs on the network)
+```
+Requirements: Python 3.10+, `pip install -r backend/requirements.txt`.
 
-## Built-in programs
-| Program | Tools |
+## Inspection engine (`backend/cpu_render.py`)
+| Tool | Method | Output |
+|---|---|---|
+| Position adjustment | Otsu threshold → largest part → image moments | X, Y, θ. Every tool area follows the part |
+| Dimensions | `cv2.minAreaRect` on the part contour | length × width (mm) |
+| Bore Ø | enclosed dark blob → equivalent Ø + least-squares circle fit | Ø, center, roundness (mm) |
+| Hole count | dark blobs inside the part, size and roundness filter | count + Ø of each hole |
+| Gear teeth | polar unwrap of the outline around the centroid | tooth count, missing/short teeth, OD |
+| Surface defect | local-mean deviation inside the eroded part mask | scratch / dent / crack area (mm²) |
+| 2D code | OpenCV QR detector (+ Aruco, 2× retry) + regex format check | decoded serial |
+| Object count | threshold + connected components | count |
+| Part ID / Identify / Differentiate | 32×32 NCC fingerprint + color histogram vs. registered samples | part name / score |
+
+Accuracy on the labelled sample line: **26/26 correct verdicts**, outline 60.00 × 40.00 mm and
+bore Ø14.04 mm on a nominal 60 × 40 / Ø14 part, about 20–40 ms per part.
+
+## API (selection)
+| | |
 |---|---|
-| **MP-60 Mounting plate** (60×40 mm) | Part ID · outline L×W · center bore Ø14 · 4 mounting holes · serial QR + format check · surface scratches/dents |
-| **SG-24 Spur gear** (24 teeth, OD 48) | Part ID · tooth count, missing/short teeth, OD · bore Ø12 · 6 holes · cracks |
-| **Mixed hardware (photos)** | Part ID across the photo library · object count |
+| `POST /api/inspect` | `{program_id, src, record}` → verdict, per-tool values, marks, frame |
+| `GET/PUT/POST/DELETE /api/programs…` | program CRUD, `/export`, `/import`, `/reference`, `/autotune`, tool samples |
+| `GET/POST/DELETE /api/library` | part library for the Part ID reader |
+| `GET /api/results`, `/api/results.csv`, `/api/stats`, `/api/trend` | production records |
+| `POST /api/upload` | add images |
+| `/api/camera`, `/probe`, `/open`, `/close`, `/stream.mjpg` | live camera |
 
-The production images include these defects: missing hole, oversize/undersize bore, short plate,
-scratch, dent, smeared QR, missing tooth, broken tooth, crack. *Agreement with ground truth* in
-the statistics panel shows how many of the inspector's verdicts match the known answer (26/26 with
-the built-in programs).
+Interactive docs: http://localhost:8080/docs
 
-## Tool types
-Part ID reader, Dimensions L×W (rotated rectangle), Bore Ø + roundness, Hole count, Gear teeth,
-2D code reader, Surface defect, Object count, Identify (OK master), Differentiate (OK/NG).
+## Data
+Stored under `backend/data/` (created on first start, not in git): `programs/*.json`,
+`library.json`, `results.sqlite`, `ng/` (annotated NG images), `uploads/`.
 
-## Using it
-- **Run line** (R) cycles the camera feed; **Trigger** (T) inspects one part; ← / → step through images.
-- Select a tool on the left to edit its tolerances. Drag on the image to redraw its area, drag
-  inside the area to move it, or drag its corner to resize.
-- **Position adjustment** finds each part's X/Y/θ. Tool areas follow the part, so parts can sit
-  anywhere on the belt at any angle.
-- **Calibration** sets px/mm (7.0 for the sample images) or calibrates from a part of known size.
-- **I/O assignment** maps OUT1–OUT4 to overall OK/NG or to individual tool failures.
-- Programs and the part library are saved in the browser; export/import them under *Program file*.
+## Tests
+```
+python -m pytest backend/tests -q
+```
+67 tests:
+- engine accuracy on every labelled image, and wrong-part rejection
+- the full API, including upload, library, programs, results and path-traversal protection
+- a contract check that every call the UI makes exists on the server
+
+## Sample images
+- `sample-images/production/`: 26 synthetic line images (MP-60 plate, SG-24 gear) with ground
+  truth in `manifest.json`. Regenerate with `python tools/generate_parts.py`.
+- `sample-images/photos/`: 15 hardware photos from Wikimedia Commons (see `CREDITS.md`).

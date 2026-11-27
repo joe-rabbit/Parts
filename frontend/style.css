@@ -188,3 +188,9 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
   .side { max-height: 260px; }
   .hint { display: none; }
 }
+
+.th.cam img { object-fit: contain; background: #000; }
+.th.cam { border-color: #ff2fd6; }
+.cam-box { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.cam-box select { flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 5px; }
+a.btn { text-decoration: none; display: inline-block; }

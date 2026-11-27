@@ -1,0 +1,62 @@
+[
+ {
+  "file": "hex-bolt-and-nut_1.jpg",
+  "label": "Hex bolt + nut (view 1)"
+ },
+ {
+  "file": "hex-bolt-and-nut_2.jpg",
+  "label": "Hex bolt + nut (view 2)"
+ },
+ {
+  "file": "hex-nut.jpg",
+  "label": "Hex nut"
+ },
+ {
+  "file": "bolt-washer-lockwasher.jpg",
+  "label": "Bolt + washers"
+ },
+ {
+  "file": "lag-bolt.png",
+  "label": "Lag bolt"
+ },
+ {
+  "file": "screws-nuts-washers.jpg",
+  "label": "Screws, nuts, washers"
+ },
+ {
+  "file": "washers-assorted.png",
+  "label": "Assorted washers"
+ },
+ {
+  "file": "bearing-ball-steel.jpg",
+  "label": "Steel bearing ball"
+ },
+ {
+  "file": "bearing-balls-ceramic.jpg",
+  "label": "Ceramic bearing balls"
+ },
+ {
+  "file": "coil-springs.jpg",
+  "label": "Coil springs"
+ },
+ {
+  "file": "springs-assorted.jpg",
+  "label": "Assorted springs"
+ },
+ {
+  "file": "o-rings.jpg",
+  "label": "O-rings"
+ },
+ {
+  "file": "o-rings-nbr.jpg",
+  "label": "NBR O-rings"
+ },
+ {
+  "file": "pcb-board.jpg",
+  "label": "PCB"
+ },
+ {
+  "file": "pcb-board-2.jpg",
+  "label": "PCB (relay board)"
+ }
+]
